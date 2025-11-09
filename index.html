@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="video-background-container">
+        <video autoplay muted loop id="bg-video">
+            <source src="media/video.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <div class="content-wrapper">
+        <h2>Відео</h2>
+        
+        <div class="example-box">
+            <h3>Приклад 1</h3>
+            <video controls>
+                <source src="media/video.mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <div class="example-box">
+            <h3>Приклад 2</h3>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/jfKfPfyJRdk" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+
+        <h2>Аудіо</h2>
+        <div class="example-box">
+            <audio controls>
+                <source src="media/audio.mp3" type="audio/mp3">
+            </audio>
+        </div>
+
+        <h2>Карта (Google Maps)</h2>
+        <div class="example-box">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d162592.2361136421!2d30.392503207038163!3d50.46749282365992!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40d4cf4ee15a4505%3A0x764931d2170146fe!2z0JrQuNGX0LIsIDAyMDAw!5e0!3m2!1suk!2sua!4v1731140000000" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+
+        <h2>Карта зображення</h2>
+        <div class="example-box">
+            <img src="media/image-map.jpg" usemap="#officemap" alt="Робочий стіл">
+            <map name="officemap">
+                <area shape="rect" coords="10, 20, 480, 500" href="#" alt="Ноутбук" onclick="alert('Ви натиснули на ноутбук')">
+                <area shape="circle" coords="720, 260, 100" href="#" alt="Чашка кави" onclick="alert('Ви натиснули на чашку кави')">
+            </map>
+            <p>Натисніть на ноутбук або чашку кави</p>
+        </div>
+
+        <h2>SVG (Векторна графіка)</h2>
+        <div class="example-box">
+            <svg width="200" height="100">
+                <rect width="150" height="80" x="10" y="10" style="fill:#4CAF50;stroke-width:3;stroke:#80c783" />
+                <text x="35" y="55" fill="#fff" font-size="20">SVG Блок</text>
+            </svg>
+        </div>
+
+        <h2>Canvas (JavaScript)</h2>
+        <div class="example-box">
+            <div class="canvas-container">
+                <canvas id="myCanvas" width="300" height="150"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var canvas = document.getElementById('myCanvas');
+        var ctx = canvas.getContext('2d');
+        
+        ctx.fillStyle = '#f44336';
+        ctx.fillRect(20, 20, 100, 100);
+        
+        ctx.fillStyle = '#ffeb3b';
+        ctx.beginPath();
+        ctx.arc(200, 70, 50, 0, 2 * Math.PI);
+        ctx.fill();
+        
+        ctx.fillStyle = '#000';
+        ctx.font = '16px Arial';
+        ctx.fillText('Canvas', 45, 75);
+    </script>
+</body>
+</html>,
